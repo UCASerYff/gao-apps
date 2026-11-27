@@ -4,9 +4,9 @@
 
 用法：python3 tools/build_site.py
 GitHub Action 在 latest.json 更新后会重新运行本脚本。
-页面同时写出中文和英文，默认显示中文；构建号不写入可见文案。
+页面同时生成中英文及各平台的下载信息。
 """
-import json, os, sys, datetime, html, re
+import json, os, sys, datetime, html
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import APPS, OWNER
@@ -131,16 +131,23 @@ def copy_button(value, label):
     )
 
 
-def sha_block(d):
-    if not d or not d.get("available") or not d.get("sha256"):
+def sha_block(d, platform):
+    if not d or not d.get("available") or not (d.get("sha256") or d.get("sha256_url")):
         return ""
-    cmd = ""
+    actions = ""
+    checksum = ""
+    if d.get("sha256"):
+        checksum = f'<p class="sha-hex"><span class="sha-k">SHA-256</span> {soft_hex(d["sha256"])}</p>'
+        actions = copy_button(d["sha256"], UI["copy_sha"])
     if d.get("sha256_url") and d.get("file"):
-        cmd = copy_button(f"shasum -a 256 -c {d['file']}.sha256", UI["copy_cmd"])
+        if platform == "windows":
+            command = f"Get-FileHash -Algorithm SHA256 -LiteralPath '.\\{d['file']}'"
+        else:
+            command = f"shasum -a 256 -c {d['file']}.sha256"
+        actions += copy_button(command, UI["copy_cmd"])
     return (
         f'<p class="sha-file">{e(d["file"])}</p>'
-        f'<p class="sha-hex"><span class="sha-k">SHA-256</span> {soft_hex(d["sha256"])}</p>'
-        f'<div class="sha-actions">{copy_button(d["sha256"], UI["copy_sha"])}{cmd}</div>'
+        f'{checksum}<div class="sha-actions">{actions}</div>'
     )
 
 
@@ -152,24 +159,41 @@ def meta_line(d):
     )
 
 
-def dl_slot(d):
+def dl_slot(d, platform, releases_url):
+    label = T(UI[platform])
     if not d or not d.get("available"):
-        rel = e((d or {}).get("releases_url") or "#")
         return (
-            f'<span class="dl-btn is-off" aria-disabled="true">{T(UI["unavailable"])}</span>'
+            f'<span class="dl-btn is-off" aria-disabled="true">{label} · {T(UI["unavailable"])}</span>'
             f'<span class="dl-meta"><span>{T(UI["no_pkg"])}</span>'
-            f'<a href="{rel}">{T(UI["see_releases"])}</a></span>'
+            f'<a href="{e(releases_url)}">{T(UI["see_releases"])}</a></span>'
         )
     links = f'<a href="{e(d["release_url"])}">{T(UI["release_notes"])}</a>'
     if d.get("sha256_url"):
         links += f' · <a href="{e(d["sha256_url"])}">{T(UI["sha_file"])}</a>'
-    links += f' · <a href="{e(d["releases_url"])}">{T(UI["all_versions"])}</a>'
+    links += f' · <a href="{e(releases_url)}">{T(UI["all_versions"])}</a>'
+    build = f' · {fill_pair(UI["windows_build"], build=d["build"])}' if platform == "windows" and d.get("build") else ""
     return (
         f'<a class="dl-btn" href="{e(d["url"])}" download>{ICON}'
-        f'<span>{T(UI["download"])} <span class="v">V{e(d["version"])}</span></span></a>'
-        f'<span class="dl-meta"><b>{e(d["file"])}</b><span>{meta_line(d)}</span>'
+        f'<span>{T(UI["download"])} {label} <span class="v">V{e(d["version"])}</span></span></a>'
+        f'<span class="dl-meta"><b>{e(d["file"])}</b><span>{meta_line(d)}{build}</span>'
         f"<span>{links}</span></span>"
     )
+
+
+def release_attrs(d, platform):
+    if not d.get("available"):
+        return ""
+    build = str(d.get("build") or "") if platform == "windows" else ""
+    return f' data-version="{e(d["version"])}" data-build="{e(build)}"'
+
+
+def version_badge(app, d, platform):
+    key = f'{app["slug"]}:{platform}'
+    label = T(UI[platform])
+    if not d.get("available"):
+        return f'<span class="ver off" data-ver="{key}">{label} · {T(UI["unavailable"])}</span>'
+    build = f'+{e(str(d["build"]))}' if platform == "windows" and d.get("build") else ""
+    return f'<span class="ver" data-ver="{key}"{release_attrs(d, platform)}>{label} V{e(d["version"])}{build}</span>'
 
 
 def head(title, desc, root, theme_color, page_url):
@@ -343,7 +367,10 @@ def strip_end(text):
 
 
 def app_page(i, app):
-    d = BY.get(app["slug"])
+    data = BY[app["slug"]]
+    d = data["macos"]
+    win = data["windows"]
+    releases_url = data["releases_url"]
     tr = EN[app["slug"]]
     root = "../"
     url = SITE + app["slug"] + "/"
@@ -391,9 +418,15 @@ def app_page(i, app):
     <span class="title-en">{e(app["en"])}</span>
     <p class="tagline">{T(app["tagline"], tr["tagline"])}</p>
     <p class="lede">{T(app["lede"], tr["lede"])}</p>
-    <div class="dl" data-app="{app["slug"]}" data-repo="{app["repo"]}" data-dl="{app["slug"]}">
-      <div class="dl dl-slot">{dl_slot(d)}</div>
-      <p class="dl-req">{reqs}</p>
+    <div class="dl-platforms" data-app="{app["slug"]}" data-repo="{app["repo"]}">
+      <div class="dl-platform" data-dl="{app["slug"]}:macos"{release_attrs(d, "macos")}>
+        <div class="dl dl-slot">{dl_slot(d, "macos", releases_url)}</div>
+        <p class="dl-req">{reqs}</p>
+      </div>
+      <div class="dl-platform" data-dl="{app["slug"]}:windows"{release_attrs(win, "windows")}>
+        <div class="dl dl-slot">{dl_slot(win, "windows", releases_url)}</div>
+        <p class="dl-req">{T(UI["windows_os"])}</p>
+      </div>
     </div>
   </div>
   <div class="stage s-{app["slug"]}" aria-hidden="true">{stage(app, tr)}</div>
@@ -416,8 +449,14 @@ def app_page(i, app):
   <div class="sec-head"><h2><span class="sec-idx">03</span>{T(UI["install_h"])}</h2><p>{T(UI["plain"])}</p></div>
   <div class="facts">
     <div class="fact"><h3>{T(UI["requirements"])}</h3><ul><li>{T(UI["req_os"])}</li><li>{T(UI["req_chip"])}</li><li>{T(UI["req_intel"])}</li></ul></div>
-    <div class="fact"><h3>{T(UI["install"])}</h3><p>{T(app["install"], tr["install"])}</p><p class="muted">{T(UI["gate"])}</p></div>
-    <div class="fact"><h3>{T(UI["sign_data"])}</h3><p>{T(app["signing"], tr["signing"])} {T(UI["not_store"])}</p><p class="muted">{T(UI["no_personal"])}</p><p class="pathrow"><code>{soft_path(app["data"])}</code>{copy_button(app["data"], UI["copy_path"])}</p><div class="sha" data-sha="{app["slug"]}">{sha_block(d)}</div></div>
+    <div class="fact"><h3>{T(UI["mac_install"])}</h3><p>{T(app["install"], tr["install"])}</p><p class="muted">{T(UI["mac_upgrade"])} {T(UI["gate"])}</p></div>
+    <div class="fact"><h3>{T(UI["sign_data"])}</h3><p>{T(app["signing"], tr["signing"])} {T(UI["not_store"])}</p><p class="muted">{T(UI["no_personal"])}</p><p class="pathrow"><code>{soft_path(app["data"])}</code>{copy_button(app["data"], UI["copy_path"])}</p><div class="sha" data-sha="{app["slug"]}:macos">{sha_block(d, "macos")}</div></div>
+    <div class="fact windows-install">
+      <h3>{T(UI["windows_install"])}</h3>
+      <ol><li>{T(UI["windows_verify"])}</li><li>{T(UI["windows_upgrade"])}</li></ol>
+      <div class="sha" data-sha="{app["slug"]}:windows">{sha_block(win, "windows")}</div>
+      <p class="muted"><a href="https://github.com/{OWNER}/{app["repo"]}/tree/main/windows#readme">{T(UI["windows_details"])}</a></p>
+    </div>
   </div>
 </div></section>
 <div class="wrap"><nav class="pager" aria-label="{e(UI["other_apps"]["zh"])}" data-aria-zh="{e(UI["other_apps"]["zh"])}" data-aria-en="{e(UI["other_apps"]["en"])}">
@@ -432,19 +471,16 @@ def index_page():
     root = "./"
     cards = ""
     for i, app in enumerate(APPS):
-        d = BY.get(app["slug"])
+        data = BY[app["slug"]]
         tr = EN[app["slug"]]
-        if d and d.get("available"):
-            ver = f'<span class="ver" data-ver="{app["slug"]}">V{e(d["version"])}</span>'
-        else:
-            ver = f'<span class="ver off" data-ver="{app["slug"]}">{T(UI["unavailable"])}</span>'
+        versions = "".join(version_badge(app, data[platform], platform) for platform in ("macos", "windows"))
         cards += f"""<a class="card theme-{app["slug"]}" href="{app["slug"]}/" data-app="{app["slug"]}" data-repo="{app["repo"]}">
   <div class="card-top s-mini-{app["slug"]}"><span class="card-num">{i + 1:02d}</span>{mini(app)}</div><img class="card-icon" src="assets/icons/{app["slug"]}.png" alt="" width="72" height="72" loading="lazy">
   <div class="card-body"><h2>{e(app["name"])}<small>{T(app["role"], tr["role"])}</small></h2><p>{T(app["tagline"], tr["tagline"])}</p>
-  <div class="card-foot">{ver}<span class="go">{T(UI["more"])}</span></div></div>
+  <div class="card-foot"><div class="card-versions">{versions}</div><span class="go">{T(UI["more"])}</span></div></div>
 </a>"""
     chips = "".join(
-        f"<li>{T(UI[k])}</li>" for k in ("chip_os", "chip_silicon", "chip_source", "chip_data")
+        f"<li>{T(UI[k])}</li>" for k in ("chip_os", "chip_silicon", "windows_os", "chip_source", "chip_data")
     )
     return head(UI["home_title"], UI["home_desc"], root, "#f4f2ec", SITE) + f"""
 <body class="home">
@@ -486,15 +522,10 @@ def not_found():
     )
 
 
-BUILD_NUM = re.compile(r"(?:build|构建)\s*\d+", re.I)
-
-
 def assert_pages(paths):
     for path in paths:
         text = open(path, encoding="utf-8").read()
         rel = os.path.relpath(path, ROOT)
-        if BUILD_NUM.search(text):
-            raise SystemExit(f"version build number visible in {rel}")
         if 'data-set-lang="en"' not in text or 'data-set-lang="zh"' not in text:
             raise SystemExit(f"language toggle missing in {rel}")
         if 'class="t-en"' not in text or 'class="t-zh"' not in text:
@@ -518,16 +549,20 @@ def main():
             f.write(app_page(i, app))
         written.append(path)
         page = open(path, encoding="utf-8").read()
-        d = BY.get(app["slug"])
-        if d and d.get("available"):
-            if d["url"] not in page:
-                raise SystemExit(f"download URL missing on {app['slug']}")
+        for platform in ("macos", "windows"):
+            d = BY[app["slug"]][platform]
+            if not d["available"]:
+                continue
+            if e(d["url"]) not in page:
+                raise SystemExit(f"{platform} download URL missing on {app['slug']}")
             if f"V{d['version']}" not in page:
-                raise SystemExit(f"marketing version missing on {app['slug']}")
+                raise SystemExit(f"{platform} marketing version missing on {app['slug']}")
             if d.get("sha256") and d["sha256"] not in page:
-                raise SystemExit(f"checksum missing on {app['slug']}")
-            if d.get("build") and re.search(rf"build\s*{re.escape(str(d['build']))}", page, re.I):
-                raise SystemExit(f"build {d['build']} leaked onto {app['slug']}")
+                raise SystemExit(f"{platform} checksum missing on {app['slug']}")
+            if d.get("sha256_url") and e(d["sha256_url"]) not in page:
+                raise SystemExit(f"{platform} checksum URL missing on {app['slug']}")
+            if platform == "windows" and d.get("build") and fill_pair(UI["windows_build"], build=d["build"]) not in page:
+                raise SystemExit(f"Windows build missing on {app['slug']}")
     page404 = os.path.join(ROOT, "404.html")
     with open(page404, "w", encoding="utf-8") as f:
         f.write(not_found())

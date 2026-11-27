@@ -1,6 +1,6 @@
 # 搞系列 · 介绍与下载站
 
-八个原生 macOS 应用的介绍与下载页面：搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件、搞操作。
+搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件和搞操作的应用介绍。每个应用提供 macOS 和 Windows x64 下载入口。
 
 **网址：<https://ucaseryff.github.io/gao-apps/>**
 
@@ -18,14 +18,14 @@
 
 ## 下载链接如何保持最新
 
-安装包**不放在本仓库**。每个应用在自己的仓库独立发版，本站只链接过去：
+每个应用在自己的 GitHub 仓库发版。本站收录 Release 中的正式安装包链接。
 
-1. `tools/update_latest.py` 读取八个仓库各自的 `releases/latest`（GitHub 自动排除草稿和预发布），挑出 `<仓库名>-<版本>.dmg` 或 `.zip` 安装包，写入 `data/latest.json`（发行版本、构建号、文件名、下载地址、大小、SHA-256、发布时间）。源码包和 `.sha256` 不作为下载主文件；没有安装包的应用标为「暂不可下载」。
-2. `tools/build_site.py` 根据 `tools/content.py`、`tools/i18n.py` 和 `data/latest.json` 生成全部页面，不开 JavaScript 也能拿到正确链接。
-3. GitHub Action `.github/workflows/update-latest.yml` 每小时、每次推送和手动触发时运行上面两步，有变化才提交。
-4. 页面打开时，`assets/site.js` 还会读一次最新的 `latest.json`，再直接向该应用自己的 GitHub API 查询，发现更新的发行版本就当场替换；失败时保留已有链接。不会使用本仓库的 `/releases/latest`。
-
-所以某个应用发了新版，只要在它自己的仓库发布正式 Release，并附上 `<仓库名>-<版本>.dmg/zip`，这里的下载按钮就会自动指向新包。
+1. `tools/update_latest.py` 将每个平台的安装包、发行版本、构建号和 SHA-256 信息写入 `data/latest.json`。macOS 沿用各仓库 `releases/latest`，匹配 `<仓库名>-<版本>.dmg` 或 `.zip`，优先选择 DMG。如果该仓库的 Latest 指向 Windows，则从正式历史发行中选择最近的 macOS 安装包。
+2. Windows x64 从各仓库的正式 Release 历史中独立选择。新发行使用 `windows-v<版本>-build.<号>`，发版时设置 `make_latest=false`，保留 macOS 的 GitHub Latest 状态。Windows 按版本各段及构建号逐项比较数字。上传安装包和同名 `.sha256` 后，网页才能收录该构建。
+3. Windows 收录 `<仓库名>-Windows-<版本>-build<号>-x64.msi`、`<仓库名>-<版本>+<号>-Windows-x64.msi`，以及这两种命名对应的 `-x64-Setup.exe`。旧式 `windows-v<版本>` 和 `v<版本>+<号>` 标签仍可识别，旧式安装包可以省略文件名中的构建号。
+4. `tools/build_site.py` 根据 `tools/content.py`、`tools/i18n.py` 和 `data/latest.json` 生成首页和各应用页。关闭 JavaScript 时，页面仍提供两个平台的下载入口。
+5. `.github/workflows/update-latest.yml` 每小时、每次推送 `main` 或手动触发时运行。生成文件有变化并成功推送时，工作流使用内置令牌请求一次 GitHub Pages 构建。Pages 继续从 `main` 根目录部署。
+6. `assets/site.js` 在打开页面时重新读取网站清单，并查询各应用仓库，按平台刷新。某个平台查询失败时，该平台保留已有链接。
 
 ## 语言
 
@@ -37,12 +37,12 @@
 
 ## 版本号
 
-页面只显示发行版本，例如 V4.14、V1.19。`data/latest.json` 里仍会保存 `build`（来自 CFBundleVersion 或发布说明），给更新脚本留着，但总览卡片、应用页、标题、页脚、下载按钮和 `assets/site.js` 都不会把它写出来。
+macOS 显示发行版本，例如 V4.14。Windows 也显示已知的构建号，例如首页的 V4.14+4。历史 Windows 发行缺少可确认的构建号时只显示发行版本。
 
-安装页在有 SHA-256 时可以一键复制校验值；若发布里带了同名 `.sha256` 文件，还可以复制 `shasum -a 256 -c` 命令。数据目录路径也可以复制。
+可以下载同名 `.sha256` 文件并复制校验命令。macOS 使用 `shasum -a 256 -c`，Windows 使用 PowerShell 的 `Get-FileHash`。
 
 ## 维护约定
 
 - 不要把安装包、证书、私钥或应用源码放进本仓库。
 - `tools/content.py` 的介绍文字都摘自各应用 README 和正式发布说明，修改前先回原仓库核对，并在 `tools/i18n.py` 里改对应英文。
-- 改完文案后运行 `python3 tools/build_site.py`。脚本会检查英文是否齐全，并拒绝把构建号写进页面。
+- 改完文案后运行 `python3 tools/build_site.py`。脚本会检查中英文本、各平台下载链接和校验信息。

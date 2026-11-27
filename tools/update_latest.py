@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从八个应用各自仓库的 GitHub Releases 拉取最新正式版，写入 data/latest.json。
+"""从各应用的 GitHub Releases 独立同步 macOS 和 Windows x64 安装包。"""
+import datetime
+import json
+import os
+import plistlib
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
 
-- 只用 /releases/latest（GitHub 本身会排除草稿和预发布）。
-- 只收录安装包：<Repo>-<版本>.dmg 或 <Repo>-<版本>.zip；源码包（-source）和 .sha256 不作为下载主文件。
-- 某应用没有合格安装包时 available=false，页面显示「暂不可下载」。
-- 用法：GITHUB_TOKEN=... python3 tools/update_latest.py
-"""
-import json, os, re, sys, urllib.request, urllib.error, plistlib, datetime
-
-sys.path.insert(0, os.path.dirname(__file__))
 from content import APPS, OWNER
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "latest.json")
+OUT = Path(__file__).resolve().parents[1] / "data" / "latest.json"
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+VERSION = r"[0-9]+(?:\.[0-9]+)+"
+WINDOWS_TAG = re.compile(rf"windows-v({VERSION})(?:-build\.([0-9]+))?", re.I)
+LEGACY_BUILD_TAG = re.compile(rf"v({VERSION})\+([0-9]+)", re.I)
+WINDOWS_BUILD_NOTE = re.compile(r"Windows\s*(?:构建(?:号)?|build)\s*([0-9]+)", re.I)
+UNAVAILABLE = {"available": False}
 
 
 def get(url, raw=False):
@@ -22,108 +27,210 @@ def get(url, raw=False):
         "User-Agent": "gao-apps-updater",
         "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
     })
-    if TOKEN and "api.github.com" in url:
+    if TOKEN and req.host == "api.github.com":
         req.add_header("Authorization", f"Bearer {TOKEN}")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = r.read()
+    with urllib.request.urlopen(req, timeout=30) as response:
+        data = response.read()
     return data if raw else json.loads(data)
 
 
 def find_build(app, tag, version, body):
     repo = app["repo"]
-    # 1) Info.plist（搞研究 / 搞节奏 / 搞积蓄 / 搞词元）
+    api = f"https://api.github.com/repos/{OWNER}/{repo}"
     if app.get("version_source") == "Info.plist":
         try:
-            pl = plistlib.loads(get(f"https://api.github.com/repos/{OWNER}/{repo}/contents/Info.plist?ref={tag}", raw=True))
+            pl = plistlib.loads(get(f"{api}/contents/Info.plist?ref={tag}", raw=True))
             if str(pl.get("CFBundleShortVersionString")) == version and pl.get("CFBundleVersion"):
                 return str(pl["CFBundleVersion"])
-        except Exception as e:
-            print(f"  ! {repo} Info.plist: {e}", file=sys.stderr)
-    # 2) Release 说明里的「build 13」「构建 14」「build119」
-    m = re.search(r"(?:build|构建)\s*(\d+)", body or "", re.I)
-    if m:
-        return m.group(1)
-    # 3) README：「版本 1.16，构建 116」「1.11 / build 12」
+        except (OSError, ValueError, plistlib.InvalidFileException) as error:
+            print(f"  ! {repo} Info.plist: {error}", file=sys.stderr)
+    match = re.search(r"(?:build|构建)\s*(\d+)", body or "", re.I)
+    if match:
+        return match[1]
     try:
-        readme = get(f"https://api.github.com/repos/{OWNER}/{repo}/readme?ref={tag}", raw=True).decode("utf-8", "ignore")
-        v = re.escape(version)
-        m = re.search(rf"{v}\s*[，,/（(]\s*(?:build|构建)\s*(\d+)", readme, re.I)
-        if m:
-            return m.group(1)
-    except Exception as e:
-        print(f"  ! {repo} README: {e}", file=sys.stderr)
+        readme = get(f"{api}/readme?ref={tag}", raw=True).decode("utf-8", "ignore")
+        match = re.search(rf"{re.escape(version)}\s*[，,/（(]\s*(?:build|构建)\s*(\d+)", readme, re.I)
+        if match:
+            return match[1]
+    except (OSError, ValueError) as error:
+        print(f"  ! {repo} README: {error}", file=sys.stderr)
     return None
 
 
-def pick_installer(app, assets):
-    pat = re.compile(rf"^{re.escape(app['repo'])}-(\d+(?:\.\d+)*)\.(dmg|zip)$", re.I)
-    cands = [a for a in assets if pat.match(a["name"]) and a.get("state", "uploaded") == "uploaded"]
-    cands.sort(key=lambda a: (0 if a["name"].lower().endswith(".dmg") else 1))
-    return cands[0] if cands else None
+def stable(release):
+    return release and release.get("published_at") and not release.get("draft") and not release.get("prerelease")
 
 
-def entry(app):
-    repo = app["repo"]
-    base = {
-        "slug": app["slug"], "name": app["name"], "repo": f"{OWNER}/{repo}",
-        "releases_url": f"https://github.com/{OWNER}/{repo}/releases",
-        "available": False,
-    }
-    try:
-        rel = get(f"https://api.github.com/repos/{OWNER}/{repo}/releases/latest")
-    except urllib.error.HTTPError as e:
-        print(f"  ! {repo}: no latest release ({e.code})", file=sys.stderr)
-        return base
-    if rel.get("draft") or rel.get("prerelease"):
-        return base
-    asset = pick_installer(app, rel.get("assets", []))
-    if not asset:
-        return base
-    version = re.match(rf"^{re.escape(repo)}-(\d+(?:\.\d+)*)\.", asset["name"], re.I).group(1)
-    sha_asset = next((a for a in rel["assets"] if a["name"] == asset["name"] + ".sha256"), None)
-    sha256 = None
-    if asset.get("digest", "").startswith("sha256:"):
-        sha256 = asset["digest"].split(":", 1)[1]
-    base.update({
+def uploaded_assets(release):
+    return [a for a in release.get("assets", [])
+            if a.get("state", "uploaded") == "uploaded" and a.get("browser_download_url")]
+
+
+def mac_installer(repo, release):
+    pattern = re.compile(rf"{re.escape(repo)}-([0-9]+(?:\.[0-9]+)*)\.(dmg|zip)", re.I)
+    matches = [(match, asset) for asset in uploaded_assets(release)
+               if (match := pattern.fullmatch(asset["name"]))]
+    return min(matches, key=lambda item: item[0][2].lower() != "dmg", default=None)
+
+
+def download(release, asset, version, build):
+    checksum = next((a for a in uploaded_assets(release) if a["name"] == asset["name"] + ".sha256"), None)
+    digest = re.fullmatch(r"sha256:([a-f0-9]{64})", asset.get("digest") or "", re.I)
+    return {
         "available": True,
-        "tag": rel["tag_name"],
-        "release_name": rel.get("name"),
-        "release_url": rel["html_url"],
+        "tag": release["tag_name"],
+        "release_name": release.get("name"),
+        "release_url": release["html_url"],
         "version": version,
-        "build": find_build(app, rel["tag_name"], version, rel.get("body", "")),
+        "build": build,
         "file": asset["name"],
         "format": asset["name"].rsplit(".", 1)[1].lower(),
         "url": asset["browser_download_url"],
         "size": asset["size"],
-        "sha256": sha256,
-        "sha256_url": sha_asset["browser_download_url"] if sha_asset else None,
-        "published_at": rel["published_at"],
-    })
-    return base
+        "sha256": digest[1].lower() if digest else None,
+        "sha256_url": checksum["browser_download_url"] if checksum else None,
+        "published_at": release["published_at"],
+    }
+
+
+def windows_download(repo, release):
+    tag = WINDOWS_TAG.fullmatch(release["tag_name"]) or LEGACY_BUILD_TAG.fullmatch(release["tag_name"])
+    if not tag:
+        return UNAVAILABLE
+    version, build = tag.groups()
+    prefix = re.escape(repo)
+    patterns = (
+        re.compile(rf"{prefix}-Windows-({VERSION})(?:-build([0-9]+))?-x64(?:\.msi|-Setup\.exe)", re.I),
+        re.compile(rf"{prefix}-({VERSION})(?:\+([0-9]+))?-Windows-x64(?:\.msi|-Setup\.exe)", re.I),
+    )
+    for asset in uploaded_assets(release):
+        match = next((match for pattern in patterns if (match := pattern.fullmatch(asset["name"]))), None)
+        if not match or match[1] != version or (build and match[2] and int(match[2]) != int(build)):
+            continue
+        known_build = build or match[2]
+        if not known_build:
+            noted = WINDOWS_BUILD_NOTE.search(release.get("body") or "")
+            known_build = noted[1] if noted else None
+        result = download(release, asset, version, str(int(known_build)) if known_build else None)
+        if result["sha256_url"]:
+            return result
+    return UNAVAILABLE
+
+
+def is_windows_release(repo, release):
+    tag = release["tag_name"]
+    return WINDOWS_TAG.fullmatch(tag) or (
+        LEGACY_BUILD_TAG.fullmatch(tag) and not mac_installer(repo, release)
+    )
+
+
+def version_key(version):
+    return tuple(map(int, re.sub(r"(?:\.0+)+$", "", version).split(".")))
+
+
+def select_windows(repo, history):
+    candidates = (windows_download(repo, release) for release in history if stable(release))
+    return max(
+        (item for item in candidates if item["available"]),
+        key=lambda item: (version_key(item["version"]), int(item["build"] or -1),
+                          "-build." in item["tag"].lower(), item["published_at"]),
+        default=UNAVAILABLE,
+    )
+
+
+def select_mac(app, latest, history, previous):
+    repo = app["repo"]
+    if not stable(latest) or is_windows_release(repo, latest):
+        latest = max(
+            (release for release in history if stable(release) and not is_windows_release(repo, release)
+             and mac_installer(repo, release)),
+            key=lambda release: (release.get("created_at") or "", release["published_at"]),
+            default=None,
+        )
+    match = mac_installer(repo, latest) if latest else None
+    if not match:
+        return UNAVAILABLE
+    name, asset = match
+    version = name[1]
+    if previous.get("tag") == latest["tag_name"] and previous.get("version") == version and previous.get("build"):
+        build = previous["build"]
+    else:
+        build = find_build(app, latest["tag_name"], version, latest.get("body", ""))
+    return download(latest, asset, version, build)
+
+
+def releases(api):
+    history = []
+    page = 1
+    while True:
+        batch = get(f"{api}?per_page=100&page={page}")
+        history.extend(batch)
+        if len(batch) < 100:
+            return history
+        page += 1
+
+
+def entry(app, previous):
+    repo = app["repo"]
+    api = f"https://api.github.com/repos/{OWNER}/{repo}/releases"
+    # 前一版清单的应用记录本身就是 macOS 记录。
+    previous_mac = previous.get("macos")
+    if previous_mac is None and "available" in previous:
+        previous_mac = {key: value for key, value in previous.items()
+                        if key not in ("slug", "name", "repo", "releases_url")}
+    macos = previous_mac or UNAVAILABLE
+    windows = previous.get("windows", UNAVAILABLE)
+    latest = None
+    history = None
+    try:
+        latest = get(f"{api}/latest")
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            print(f"  ! {repo} latest: {error}", file=sys.stderr)
+    except (OSError, ValueError) as error:
+        print(f"  ! {repo} latest: {error}", file=sys.stderr)
+    try:
+        history = releases(api)
+    except (OSError, ValueError) as error:
+        print(f"  ! {repo} releases: {error}", file=sys.stderr)
+
+    if stable(latest) and not is_windows_release(repo, latest):
+        macos = select_mac(app, latest, [], macos)
+    elif history is not None and (latest or not macos.get("available")):
+        macos = select_mac(app, latest, history, macos)
+    if history is not None:
+        windows = select_windows(repo, history)
+
+    return {
+        "slug": app["slug"],
+        "name": app["name"],
+        "repo": f"{OWNER}/{repo}",
+        "releases_url": f"https://github.com/{OWNER}/{repo}/releases",
+        "macos": macos,
+        "windows": windows,
+    }
 
 
 def main():
-    old = None
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8") as f:
-            old = json.load(f)
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {}
+    previous = {app["slug"]: app for app in old.get("apps", [])}
     apps = []
     for app in APPS:
-        e = entry(app)
-        print(f"{app['name']}: {e.get('file', '暂不可下载')} build={e.get('build')}")
-        apps.append(e)
-    if old and old.get("apps") == apps:
+        item = entry(app, previous.get(app["slug"], {}))
+        print(item["name"], *(item[platform].get("file", "暂不可下载") for platform in ("macos", "windows")))
+        apps.append(item)
+    if old.get("apps") == apps:
         print("no change")
         return
     data = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-        "note": "由 tools/update_latest.py 自动生成；每个应用指向其自身仓库最新正式 Release 的安装包。",
+        "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
         "apps": apps,
     }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    temporary = OUT.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUT)
     print("updated", OUT)
 
 

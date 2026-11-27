@@ -196,6 +196,8 @@ html[lang="en"] .lang button[data-set-lang="en"] {
 .lede { margin: 0 0 28px; max-width: 38em; color: var(--muted); }
 
 /* ---------- 下载 ---------- */
+.dl-platforms { display: grid; gap: 16px; }
+.dl-platform + .dl-platform { padding-top: 16px; border-top: 1px solid var(--line); }
 .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
 .dl-btn {
   display: inline-flex;
@@ -225,7 +227,7 @@ html[lang="en"] .lang button[data-set-lang="en"] {
 .dl-meta b { font: 550 12.5px/1.45 var(--mono); color: var(--ink); word-break: break-all; }
 .dl-meta a { color: var(--muted); text-underline-offset: 3px; }
 .dl-meta a:hover { color: var(--ink); }
-.dl-req { flex-basis: 100%; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.dl-req { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .dl-req > span + span::before { content: "·"; margin: 0 8px; opacity: .45; }
 
 /* ---------- 舞台 ---------- */
@@ -338,8 +340,9 @@ html[lang="en"] .lang button[data-set-lang="en"] {
   color: var(--accent2);
 }
 .fact p, .fact li { margin: 0; font-size: 15px; }
-.fact ul { margin: 0; padding-left: 1.15em; }
+.fact ul, .fact ol { margin: 0; padding-left: 1.15em; }
 .fact li + li { margin-top: 4px; }
+.windows-install { grid-column: 1 / -1; }
 .fact .muted { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
 .fact code, .pathrow code { color: var(--muted); font-size: 12.5px; overflow-wrap: break-word; }
 .pathrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; }
@@ -494,6 +497,7 @@ html[lang="en"] .lang button[data-set-lang="en"] {
   padding-top: 14px;
   font-size: 13px;
 }
+.card-versions { display: flex; flex-wrap: wrap; gap: 4px; }
 .ver {
   padding: 4px 8px;
   border-radius: 999px;
@@ -501,9 +505,10 @@ html[lang="en"] .lang button[data-set-lang="en"] {
   color: var(--accent);
   font: 550 12px var(--mono);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .ver.off { background: rgba(0, 0, 0, .05); color: var(--muted); }
-.go { color: var(--accent); font-weight: 650; }
+.go { color: var(--accent); font-weight: 650; white-space: nowrap; }
 .home-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
 /* ========== 各应用配色 ========== */
