@@ -339,11 +339,13 @@ EN = {
     "xingcheng": {
         "role": "Itineraries and footprints",
         "tagline": "Organize trips, business travel, and conferences by date.",
-        "lede": "Access timelines, reservations, attachments, and checklists offline. Record places you visit and link them to the corresponding trip.",
+        "lede": "Organize tickets and reservations in the inbox, check what’s next offline while traveling, and link photos and notes to your trip afterward.",
         "features": [
-            ("Itinerary timeline", "View transport, lodging, venues, addresses, reservation references, and local attachments across time zones."),
-            ("Checklists and sharing", "Check off preparations, then preview or save an offline itinerary card."),
-            ("Footprints and history", "View places you visited and their offline distribution, then link historical footprints to a trip."),
+            ("Trip inbox", "Paste booking details or confirmation messages, import a local .ics calendar, or attach tickets. Review draft items individually, then add the ones you choose to a new or existing trip."),
+            ("AI itinerary drafts", "Use your own OpenAI API key to parse accessible public links, local photos, or representative frames from local videos. You can also import text or captions on their own. Only the text and images you preview are sent to OpenAI after you confirm. The resulting draft is editable."),
+            ("Timeline and Today", "See the countdown, address, booking reference, and attachments for what’s next. The timeline flags time-zone changes, overnight entries, and overlaps. Preview and shift later scheduled items together when plans change."),
+            ("Checklists and sharing", "Group checklist items, save templates, or copy a list from another trip. Preview and export itinerary cards by day. Exact addresses, booking references, notes, and attachment names are omitted by default."),
+            ("Footprints and trip recaps", "View visited places and their distribution offline, and link past visits to a trip. Attach photos and notes to days or stops and export recaps by day."),
         ],
         "notes": [],
         "install": "When the installer is available, open the DMG and drag 搞行程.app into Applications. Reopen the app from the menu bar or Dock after closing its window.",
