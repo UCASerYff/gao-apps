@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T02:36:21Z",
+  "generated_at": "2026-11-28T02:53:12Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -132,18 +132,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v4.14-build.6",
-        "release_name": "GaoCiYuan Windows 4.14 (build 6)",
-        "release_url": "https://github.com/UCASerYff/GaoCiYuan/releases/tag/windows-v4.14-build.6",
+        "tag": "windows-v4.14-build.7",
+        "release_name": "GaoCiYuan Windows 4.14 (build 7)",
+        "release_url": "https://github.com/UCASerYff/GaoCiYuan/releases/tag/windows-v4.14-build.7",
         "version": "4.14",
-        "build": "6",
-        "file": "GaoCiYuan-Windows-4.14-build6-x64-Setup.exe",
+        "build": "7",
+        "file": "GaoCiYuan-Windows-4.14-build7-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/windows-v4.14-build.6/GaoCiYuan-Windows-4.14-build6-x64-Setup.exe",
-        "size": 30002406,
-        "sha256": "9d8f5d1dfba45088d2aa673df44a09f4542f8568a73bd4fe2d19c3f5006a4d4a",
-        "sha256_url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/windows-v4.14-build.6/GaoCiYuan-Windows-4.14-build6-x64-Setup.exe.sha256",
-        "published_at": "2026-11-28T02:03:18Z"
+        "url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/windows-v4.14-build.7/GaoCiYuan-Windows-4.14-build7-x64-Setup.exe",
+        "size": 30039846,
+        "sha256": "96255bdcdcff62d39a1a5ae63cf2eb7b0dca27660180c13e9a2437ae0083100a",
+        "sha256_url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/windows-v4.14-build.7/GaoCiYuan-Windows-4.14-build7-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T02:52:40Z"
       }
     },
     {
