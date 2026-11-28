@@ -13,7 +13,7 @@ def S(zh, en):
 # 导航、页脚、下载块、首页说明等共用句子。
 UI = {
     "skip": S("跳到正文", "Skip to content"),
-    "apps_nav": S("八个应用", "Eight apps"),
+    "apps_nav": S("九个应用", "Nine apps"),
     "lang_label": S("语言", "Language"),
     "overview": S("总览", "Overview"),
     "source": S("本站源码", "Site source"),
@@ -34,13 +34,13 @@ UI = {
         "搞系列 · Apps for macOS and Windows",
     ),
     "home_desc": S(
-        "搞系列八款应用的介绍，以及 macOS 和 Windows x64 的正式安装包。",
-        "Meet the eight 搞系列 apps and download their stable installers for macOS and Windows x64.",
+        "了解搞系列九款本地应用，查看 macOS 和 Windows x64 正式安装包与校验文件。",
+        "Meet the nine local 搞系列 apps and find available stable installers and checksums for macOS and Windows x64.",
     ),
-    "home_kicker": S("八个应用", "Eight apps"),
+    "home_kicker": S("九个应用", "Nine apps"),
     "home_sub": S(
-        "研究、节奏、积蓄、词元、机灵、门户、文件、操作。八款应用都可在 macOS 和 Windows x64 上独立安装，资料保存在本机。",
-        "Eight independently installed apps for research, rhythm, savings, tokens, system monitoring, portals, files, and actions. Available for macOS and Windows x64, with data stored on your device.",
+        "研究、节奏、积蓄、词元、机灵、门户、文件、操作、佳肴。各应用独立安装，资料保存在本机。",
+        "Nine independent apps for research, rhythm, savings, tokens, system monitoring, portals, files, actions, and meal planning. Each app keeps its data on your device.",
     ),
     "chip_os": S("macOS 14 或更高", "macOS 14 or later"),
     "chip_silicon": S("Apple Silicon", "Apple Silicon"),
@@ -65,6 +65,7 @@ UI = {
     "features": S("能做什么", "What it does"),
     "from_readme": S("摘自", "From the"),
     "whats_new": S("macOS 版 V{version} 更新", "macOS app changes in V{version}"),
+    "whats_new_windows": S("Windows 版 V{version} 更新", "Windows app changes in V{version}"),
     "from_notes": S("摘自正式发布说明", "From the stable release notes"),
     "stale": S(
         "最新版本已更新为 V{version}，更新内容请看 {link}。",
@@ -314,5 +315,25 @@ EN = {
         "install": "Open the DMG and put 搞操作 into Applications. Window and input features need Accessibility and related permissions in System Settings.",
         "signing": "Signed with a fixed Apple Development identity. Developer ID is not used. Not notarized by Apple.",
         "words": ["⌘", "⇧", "⌥", "⌃"],
+    },
+    "jiayao": {
+        "role": "Recipes and meal planning",
+        "tagline": "Plan a week of meals, then prep and shop for the right portions.",
+        "lede": "A local workspace for recipes and meal planning. It keeps recipes, pantry stock, weekly menus, shopping lists, cooking records, and compressed photos on your Mac or Windows x64 device.",
+        "features": [
+            ("Recipe library", "Create recipes or review the details extracted from pasted text, local TXT files, or Markdown. Add a cover photo, tags, tools, a difficulty level, and a cooking time. Search, favorite, and save a copy as a variation."),
+            ("AI recipe drafts", "Fill a draft directly from Recipe markup on a public page. You can also preview photos, representative frames from local video, and accessible public captions or supplemental text. Only the text and compressed images you approve are sent through your configured OpenAI API. The default model is gpt-5.4-mini."),
+            ("Meal planning and pantry", "Track batches and expiry dates in the fridge, freezer, and cupboard. Find recipes by ingredients on hand, time, and tags, and check what is missing. Plan several dishes for one meal."),
+            ("Shopping list", "Scale ingredients to the servings for each dish. Matching ingredients merge when their units are compatible. Add ingredients by hand, change quantities, show only shortages, and confirm purchases before adding them to stock."),
+            ("Cooking and history", "Read scaled quantities in a large-text step-by-step view and run multiple timers. Save notes, ratings, and photos after cooking, then confirm any deduction from compatible stock batches."),
+        ],
+        "notes": [
+            "AI recipe import lets you review the source, generate a draft, and check each field before saving.",
+            "Supports public Recipe markup, photos, representative frames from local video, and public or supplied captions.",
+            "The icon uses a paler light gold, with the same rounded shape and lettering size and slightly thinner strokes.",
+        ],
+        "install": "Open the DMG and drag 搞佳肴.app into Applications. Reopen it from the menu bar after closing the main window. Choose Quit 搞佳肴 from the menu bar to exit.",
+        "signing": "The stable macOS installer uses Apple Development signing. It is not notarized by Apple.",
+        "words": [],
     },
 }

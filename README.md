@@ -1,6 +1,6 @@
 # 搞系列 · 介绍与下载站
 
-搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件和搞操作的应用介绍。每个应用提供 macOS 和 Windows x64 下载入口。
+搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件、搞操作和搞佳肴的应用介绍。各平台正式安装包发布后，网站显示下载和校验入口。
 
 **网址：<https://ucaseryff.github.io/gao-apps/>**
 
@@ -15,6 +15,7 @@
 | 搞门户 | [/menhu/](https://ucaseryff.github.io/gao-apps/menhu/) | [GaoMenHu](https://github.com/UCASerYff/GaoMenHu) |
 | 搞文件 | [/wenjian/](https://ucaseryff.github.io/gao-apps/wenjian/) | [GaoWenJian](https://github.com/UCASerYff/GaoWenJian) |
 | 搞操作 | [/caozuo/](https://ucaseryff.github.io/gao-apps/caozuo/) | [GaoCaoZuo](https://github.com/UCASerYff/GaoCaoZuo) |
+| 搞佳肴 | [/jiayao/](https://ucaseryff.github.io/gao-apps/jiayao/) | [GaoJiaYao](https://github.com/UCASerYff/GaoJiaYao) |
 
 ## 下载链接如何保持最新
 
@@ -31,7 +32,7 @@
 
 默认中文。每一页导航右侧都有「中文 / EN」。切换后整页界面和正文一起换语言，选择记在 `localStorage`（键 `gao-lang`），地址栏也会带上 `?lang=zh` 或 `?lang=en`，方便把当前语言分享出去。`document.documentElement.lang` 会设成 `zh-CN` 或 `en`。
 
-英文是现有中文的对照翻译，不另外编功能、口号或系统要求。应用名保持中文：搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件、搞操作。中文事实在 `tools/content.py`，界面句子和英文译文在 `tools/i18n.py`。
+英文是现有中文的对照翻译，产品名保留中文。中文事实在 `tools/content.py`，界面句子和英文译文在 `tools/i18n.py`。
 
 语言开关是一组单选按钮，可以用 Tab 聚焦，再用左右或上下方向键切换。
 

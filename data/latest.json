@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:04:42Z",
+  "generated_at": "2026-11-28T09:28:34Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -288,6 +288,30 @@
         "sha256": "c209595f4587d4f3fc295854d5035b2c4ada2c5e8ddc2e33648c373f8c59cec0",
         "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.5/GaoCaoZuo-Windows-1.18-build5-x64-Setup.exe.sha256",
         "published_at": "2026-11-28T09:03:01Z"
+      }
+    },
+    {
+      "slug": "jiayao",
+      "name": "搞佳肴",
+      "repo": "UCASerYff/GaoJiaYao",
+      "releases_url": "https://github.com/UCASerYff/GaoJiaYao/releases",
+      "macos": {
+        "available": false
+      },
+      "windows": {
+        "available": true,
+        "tag": "windows-v1.03-build.4",
+        "release_name": "搞佳肴 V1.03 Windows（build 4）",
+        "release_url": "https://github.com/UCASerYff/GaoJiaYao/releases/tag/windows-v1.03-build.4",
+        "version": "1.03",
+        "build": "4",
+        "file": "GaoJiaYao-Windows-1.03-build4-x64.msi",
+        "format": "msi",
+        "url": "https://github.com/UCASerYff/GaoJiaYao/releases/download/windows-v1.03-build.4/GaoJiaYao-Windows-1.03-build4-x64.msi",
+        "size": 14254080,
+        "sha256": "2476e53460d2a0c6a7efb5d708893b0952f086c40b2b7a678be3af8b2d076c81",
+        "sha256_url": "https://github.com/UCASerYff/GaoJiaYao/releases/download/windows-v1.03-build.4/GaoJiaYao-Windows-1.03-build4-x64.msi.sha256",
+        "published_at": "2026-11-28T09:23:51Z"
       }
     }
   ]

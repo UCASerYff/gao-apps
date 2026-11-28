@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LATEST = json.load(open(os.path.join(ROOT, "data", "latest.json"), encoding="utf-8"))
 BY = {a["slug"]: a for a in LATEST["apps"]}
 SITE = "https://ucaseryff.github.io/gao-apps/"
-CN = ["零", "一", "二", "三", "四", "五", "六", "七", "八"]
+CN = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
 e = html.escape
 
 ICON = (
@@ -196,10 +196,11 @@ def version_badge(app, d, platform):
     return f'<span class="ver" data-ver="{key}"{release_attrs(d, platform)}>{label} V{e(d["version"])}{build}</span>'
 
 
-def head(title, desc, root, theme_color, page_url):
+def head(title, desc, root, theme_color, page_url, cover=None):
     title_j = script_json(title)
     desc_j = script_json(desc)
     ui_j = script_json(UI)
+    cover_meta = f'\n<meta property="og:image" content="{e(SITE + cover)}">' if cover else ""
     return f"""<!doctype html>
 <html lang="zh-CN" translate="no" data-root="{root}">
 <head>
@@ -211,7 +212,7 @@ def head(title, desc, root, theme_color, page_url):
 <meta property="og:title" content="{e(title["zh"])}">
 <meta property="og:description" content="{e(desc["zh"])}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{page_url}">
+<meta property="og:url" content="{page_url}">{cover_meta}
 <link rel="canonical" href="{page_url}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/site.css">
@@ -257,6 +258,8 @@ def words(app, tr):
 
 
 def stage(app, tr):
+    if app.get("cover"):
+        return f'<img class="stage-cover" src="../{e(app["cover"])}" alt="">'
     s = app["slug"]
     w = words(app, tr)
     st = STAGE.get(s, {})
@@ -338,6 +341,8 @@ def stage(app, tr):
 
 
 def mini(app):
+    if app.get("cover"):
+        return f'<img class="card-cover" src="{e(app["cover"])}" alt="" loading="lazy">'
     s = app["slug"]
     if s == "yanjiu":
         return '<div class="mini">' + "".join(f'<span style="height:{h}%"></span>' for h in (40, 70, 52, 92, 60)) + "</div>"
@@ -359,6 +364,7 @@ COLORS = {
     "menhu": "#f3f2fd",
     "wenjian": "#f8f6f0",
     "caozuo": "#eff4f4",
+    "jiayao": "#f7f3e9",
 }
 
 
@@ -384,16 +390,20 @@ def app_page(i, app):
         for (zt, zp), (et, ep) in zip(app["features"], tr["features"])
     )
     notes = "".join(f"<li>{T(z, en)}</li>" for z, en in zip(app["notes"], tr["notes"]))
-    stale = not d or not d.get("available") or d.get("version") != app["notes_version"]
-    if d and d.get("available"):
-        link_zh = f'<a href="{e(d["release_url"])}">{e(UI["release_notes"]["zh"])}</a>'
-        link_en = f'<a href="{e(d["release_url"])}">{e(UI["release_notes"]["en"])}</a>'
+    notes_platform = app.get("notes_platform", "macos")
+    notes_release = data[notes_platform]
+    notes_title = UI["whats_new_windows"] if notes_platform == "windows" else UI["whats_new"]
+    notes_attr = f' data-notes-platform="{notes_platform}"' if notes_platform != "macos" else ""
+    stale = not notes_release.get("available") or notes_release.get("version") != app["notes_version"]
+    if notes_release.get("available"):
+        link_zh = f'<a href="{e(notes_release["release_url"])}">{e(UI["release_notes"]["zh"])}</a>'
+        link_en = f'<a href="{e(notes_release["release_url"])}">{e(UI["release_notes"]["en"])}</a>'
         stale_msg = (
-            f'<span class="t-zh" lang="zh-CN">{UI["stale"]["zh"].format(version=e(d["version"]), link=link_zh)}</span>'
-            f'<span class="t-en" lang="en">{UI["stale"]["en"].format(version=e(d["version"]), link=link_en)}</span>'
+            f'<span class="t-zh" lang="zh-CN">{UI["stale"]["zh"].format(version=e(notes_release["version"]), link=link_zh)}</span>'
+            f'<span class="t-en" lang="en">{UI["stale"]["en"].format(version=e(notes_release["version"]), link=link_en)}</span>'
         )
     else:
-        stale_msg = ""
+        stale_msg = T(UI["no_pkg"])
     prev_a, next_a = APPS[i - 1], APPS[(i + 1) % len(APPS)]
     fmt = UI["dmg_pkg"] if app["kind"] == "dmg" else UI["zip_pkg"]
     n = i + 1
@@ -407,7 +417,7 @@ def app_page(i, app):
     )
     fresh_hidden = " hidden" if stale else ""
     stale_hidden = "" if stale else " hidden"
-    return head(title, desc, root, COLORS[app["slug"]], url) + f"""
+    return head(title, desc, root, COLORS[app["slug"]], url, app.get("cover")) + f"""
 <body class="app theme-{app["slug"]}">
 {nav(root, app["slug"])}
 <main id="content">
@@ -440,8 +450,8 @@ def app_page(i, app):
   <div class="sec-head"><h2><span class="sec-idx">01</span>{T(UI["features"])}</h2><p>{T(UI["from_readme"])} <a href="https://github.com/{OWNER}/{app["repo"]}#readme">{e(app["repo"])} README</a></p></div>
   <ul class="features n{len(app["features"])}">{feats}</ul>
 </div></section>
-<section class="section" id="notes"><div class="wrap" data-notes-for="{app["slug"]}" data-notes-version="{e(app["notes_version"])}">
-  <div class="sec-head"><h2><span class="sec-idx">02</span>{fill_pair(UI["whats_new"], version=app["notes_version"])}</h2><p>{T(UI["from_notes"])}</p></div>
+<section class="section" id="notes"><div class="wrap" data-notes-for="{app["slug"]}" data-notes-version="{e(app["notes_version"])}"{notes_attr}>
+  <div class="sec-head"><h2><span class="sec-idx">02</span>{fill_pair(notes_title, version=app["notes_version"])}</h2><p>{T(UI["from_notes"])}</p></div>
   <ul class="notes notes-fresh"{fresh_hidden}>{notes}</ul>
   <p class="notes-stale"{stale_hidden}>{stale_msg}</p>
 </div></section>

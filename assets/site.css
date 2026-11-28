@@ -242,6 +242,16 @@ html[lang="en"] .lang button[data-set-lang="en"] {
   isolation: isolate;
   box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px rgba(0, 0, 0, .35);
 }
+.stage-cover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 94%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 20px 46px -22px rgba(48, 53, 35, .48);
+}
 
 /* ---------- 正文 ---------- */
 .onpage { border-top: 1px solid var(--line); }
@@ -477,6 +487,15 @@ html[lang="en"] .lang button[data-set-lang="en"] {
   letter-spacing: .12em;
   color: var(--accent2);
 }
+.card-cover {
+  position: absolute;
+  width: 82%;
+  top: 32px;
+  right: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 26px -14px rgba(48, 53, 35, .5);
+}
 .card-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 46px 18px 18px; }
 .card-body h2 {
   display: flex;
@@ -520,6 +539,8 @@ html[lang="en"] .lang button[data-set-lang="en"] {
 .theme-menhu { --bg: #f2f1fb; --surface: #fff; --ink: #1c1842; --muted: #635f86; --line: rgba(40, 32, 110, .12); --accent: #3d3ad4; --accent-ink: #fff; --accent2: #2f7ed6; --stage: #3d46d4; }
 .theme-wenjian { --bg: #f7f5ef; --surface: #fffefb; --ink: #24262a; --muted: #65686d; --line: rgba(30, 32, 36, .12); --accent: #2b6542; --accent-ink: #f6f4ee; --accent2: #2b6542; --stage: #23262b; }
 .theme-caozuo { --bg: #eef4f3; --surface: #fff; --ink: #102228; --muted: #567077; --line: rgba(16, 50, 58, .12); --accent: #0b9482; --accent-ink: #fff; --accent2: #0b7e70; --stage: #d7e6e4; }
+.theme-jiayao { --bg: #f7f3e9; --surface: #fffefa; --ink: #222d24; --muted: #546351; --line: rgba(49, 83, 60, .15); --accent: #31583e; --accent-ink: #fff; --accent2: #725321; --stage: #eee1bb; }
+.s-jiayao { background: radial-gradient(circle at 50% 15%, #f9efcf, transparent 68%), var(--stage); }
 .theme-jiling .brand-mark { background: #f2f1ee; color: #0c0d0f; }
 .theme-jiling .title .icon,
 .theme-jiling .card > .card-icon { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 22px -14px #000; }

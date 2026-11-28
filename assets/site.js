@@ -249,8 +249,8 @@
     document.querySelectorAll('[data-sha="' + key + '"]').forEach(function (el) {
       el.innerHTML = shaInner(d, platform);
     });
-    if (platform !== "macos") return;
     document.querySelectorAll('[data-notes-for="' + slug + '"]').forEach(function (el) {
+      if ((el.getAttribute("data-notes-platform") || "macos") !== platform) return;
       var fresh = el.querySelector(".notes-fresh");
       var stale = el.querySelector(".notes-stale");
       if (!fresh || !stale) return;
