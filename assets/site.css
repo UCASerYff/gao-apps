@@ -541,6 +541,8 @@ html[lang="en"] .lang button[data-set-lang="en"] {
 .theme-caozuo { --bg: #eef4f3; --surface: #fff; --ink: #102228; --muted: #567077; --line: rgba(16, 50, 58, .12); --accent: #0b9482; --accent-ink: #fff; --accent2: #0b7e70; --stage: #d7e6e4; }
 .theme-jiayao { --bg: #f7f3e9; --surface: #fffefa; --ink: #222d24; --muted: #546351; --line: rgba(49, 83, 60, .15); --accent: #31583e; --accent-ink: #fff; --accent2: #725321; --stage: #eee1bb; }
 .s-jiayao { background: radial-gradient(circle at 50% 15%, #f9efcf, transparent 68%), var(--stage); }
+.theme-xingcheng { --bg: #f8f4e9; --surface: #fffdf8; --ink: #252f36; --muted: #546475; --line: rgba(42, 64, 84, .15); --accent: #304d66; --accent-ink: #fff; --accent2: #755122; --stage: #f7e7b6; }
+.s-xingcheng { background: radial-gradient(circle at 30% 10%, #fff7df, transparent 72%), var(--stage); }
 .theme-jiling .brand-mark { background: #f2f1ee; color: #0c0d0f; }
 .theme-jiling .title .icon,
 .theme-jiling .card > .card-icon { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 22px -14px #000; }

@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LATEST = json.load(open(os.path.join(ROOT, "data", "latest.json"), encoding="utf-8"))
 BY = {a["slug"]: a for a in LATEST["apps"]}
 SITE = "https://ucaseryff.github.io/gao-apps/"
-CN = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+CN = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
 e = html.escape
 
 ICON = (
@@ -365,6 +365,7 @@ COLORS = {
     "wenjian": "#f8f6f0",
     "caozuo": "#eff4f4",
     "jiayao": "#f7f3e9",
+    "xingcheng": "#f8f4e9",
 }
 
 
@@ -417,6 +418,17 @@ def app_page(i, app):
     )
     fresh_hidden = " hidden" if stale else ""
     stale_hidden = "" if stale else " hidden"
+    notes_nav = ""
+    notes_section = ""
+    if app["notes_version"]:
+        notes_nav = f'  <a href="#notes">{T(UI["nav_changes"])}</a>\n'
+        notes_section = f"""<section class="section" id="notes"><div class="wrap" data-notes-for="{app["slug"]}" data-notes-version="{e(app["notes_version"])}"{notes_attr}>
+  <div class="sec-head"><h2><span class="sec-idx">02</span>{fill_pair(notes_title, version=app["notes_version"])}</h2><p>{T(UI["from_notes"])}</p></div>
+  <ul class="notes notes-fresh"{fresh_hidden}>{notes}</ul>
+  <p class="notes-stale"{stale_hidden}>{stale_msg}</p>
+</div></section>
+"""
+    install_num = "03" if notes_section else "02"
     return head(title, desc, root, COLORS[app["slug"]], url, app.get("cover")) + f"""
 <body class="app theme-{app["slug"]}">
 {nav(root, app["slug"])}
@@ -443,20 +455,14 @@ def app_page(i, app):
 </div></section>
 <nav class="onpage" aria-label="{e(UI["on_page"]["zh"])}" data-aria-zh="{e(UI["on_page"]["zh"])}" data-aria-en="{e(UI["on_page"]["en"])}"><div class="wrap">
   <a href="#features">{T(UI["features"])}</a>
-  <a href="#notes">{T(UI["nav_changes"])}</a>
-  <a href="#install">{T(UI["install_h"])}</a>
+{notes_nav}  <a href="#install">{T(UI["install_h"])}</a>
 </div></nav>
 <section class="section" id="features"><div class="wrap">
   <div class="sec-head"><h2><span class="sec-idx">01</span>{T(UI["features"])}</h2><p>{T(UI["from_readme"])} <a href="https://github.com/{OWNER}/{app["repo"]}#readme">{e(app["repo"])} README</a></p></div>
   <ul class="features n{len(app["features"])}">{feats}</ul>
 </div></section>
-<section class="section" id="notes"><div class="wrap" data-notes-for="{app["slug"]}" data-notes-version="{e(app["notes_version"])}"{notes_attr}>
-  <div class="sec-head"><h2><span class="sec-idx">02</span>{fill_pair(notes_title, version=app["notes_version"])}</h2><p>{T(UI["from_notes"])}</p></div>
-  <ul class="notes notes-fresh"{fresh_hidden}>{notes}</ul>
-  <p class="notes-stale"{stale_hidden}>{stale_msg}</p>
-</div></section>
-<section class="section" id="install"><div class="wrap">
-  <div class="sec-head"><h2><span class="sec-idx">03</span>{T(UI["install_h"])}</h2><p>{T(UI["plain"])}</p></div>
+{notes_section}<section class="section" id="install"><div class="wrap">
+  <div class="sec-head"><h2><span class="sec-idx">{install_num}</span>{T(UI["install_h"])}</h2><p>{T(UI["plain"])}</p></div>
   <div class="facts">
     <div class="fact"><h3>{T(UI["requirements"])}</h3><ul><li>{T(UI["req_os"])}</li><li>{T(UI["req_chip"])}</li><li>{T(UI["req_intel"])}</li></ul></div>
     <div class="fact"><h3>{T(UI["mac_install"])}</h3><p>{T(app["install"], tr["install"])}</p><p class="muted">{T(UI["mac_upgrade"])} {T(UI["gate"])}</p></div>

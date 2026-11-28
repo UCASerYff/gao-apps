@@ -1,6 +1,6 @@
 # 搞系列 · 介绍与下载站
 
-搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件、搞操作和搞佳肴的应用介绍。各平台正式安装包发布后，网站显示下载和校验入口。
+搞研究、搞节奏、搞积蓄、搞词元、搞机灵、搞门户、搞文件、搞操作、搞佳肴和搞行程的应用介绍。各平台正式安装包发布后，网站显示下载和校验入口。
 
 **网址：<https://ucaseryff.github.io/gao-apps/>**
 
@@ -16,6 +16,7 @@
 | 搞文件 | [/wenjian/](https://ucaseryff.github.io/gao-apps/wenjian/) | [GaoWenJian](https://github.com/UCASerYff/GaoWenJian) |
 | 搞操作 | [/caozuo/](https://ucaseryff.github.io/gao-apps/caozuo/) | [GaoCaoZuo](https://github.com/UCASerYff/GaoCaoZuo) |
 | 搞佳肴 | [/jiayao/](https://ucaseryff.github.io/gao-apps/jiayao/) | [GaoJiaYao](https://github.com/UCASerYff/GaoJiaYao) |
+| 搞行程 | [/xingcheng/](https://ucaseryff.github.io/gao-apps/xingcheng/) | [GaoXingCheng](https://github.com/UCASerYff/GaoXingCheng) |
 
 ## 下载链接如何保持最新
 

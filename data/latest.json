@@ -313,6 +313,18 @@
         "sha256_url": "https://github.com/UCASerYff/GaoJiaYao/releases/download/windows-v1.03-build.4/GaoJiaYao-Windows-1.03-build4-x64.msi.sha256",
         "published_at": "2026-11-28T09:23:51Z"
       }
+    },
+    {
+      "slug": "xingcheng",
+      "name": "搞行程",
+      "repo": "UCASerYff/GaoXingCheng",
+      "releases_url": "https://github.com/UCASerYff/GaoXingCheng/releases",
+      "macos": {
+        "available": false
+      },
+      "windows": {
+        "available": false
+      }
     }
   ]
 }

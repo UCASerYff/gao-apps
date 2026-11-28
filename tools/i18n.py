@@ -13,7 +13,7 @@ def S(zh, en):
 # 导航、页脚、下载块、首页说明等共用句子。
 UI = {
     "skip": S("跳到正文", "Skip to content"),
-    "apps_nav": S("九个应用", "Nine apps"),
+    "apps_nav": S("十个应用", "Ten apps"),
     "lang_label": S("语言", "Language"),
     "overview": S("总览", "Overview"),
     "source": S("本站源码", "Site source"),
@@ -34,13 +34,13 @@ UI = {
         "搞系列 · Apps for macOS and Windows",
     ),
     "home_desc": S(
-        "了解搞系列九款本地应用，查看 macOS 和 Windows x64 正式安装包与校验文件。",
-        "Meet the nine local 搞系列 apps and find available stable installers and checksums for macOS and Windows x64.",
+        "了解搞系列十款本地应用，查看 macOS 和 Windows x64 正式安装包与校验文件。",
+        "Meet the ten local 搞系列 apps and find available stable installers and checksums for macOS and Windows x64.",
     ),
-    "home_kicker": S("九个应用", "Nine apps"),
+    "home_kicker": S("十个应用", "Ten apps"),
     "home_sub": S(
-        "研究、节奏、积蓄、词元、机灵、门户、文件、操作、佳肴。各应用独立安装，资料保存在本机。",
-        "Nine independent apps for research, rhythm, savings, tokens, system monitoring, portals, files, actions, and meal planning. Each app keeps its data on your device.",
+        "研究、节奏、积蓄、词元、机灵、门户、文件、操作、佳肴、行程。各应用独立安装，资料保存在本机。",
+        "Ten independent apps for research, rhythm, savings, tokens, system monitoring, portals, files, actions, meal planning, and itineraries. Each app keeps its data on your device.",
     ),
     "chip_os": S("macOS 14 或更高", "macOS 14 or later"),
     "chip_silicon": S("Apple Silicon", "Apple Silicon"),
@@ -334,6 +334,20 @@ EN = {
         ],
         "install": "Open the DMG and drag 搞佳肴.app into Applications. Reopen it from the menu bar after closing the main window. Choose Quit 搞佳肴 from the menu bar to exit.",
         "signing": "The stable macOS installer uses Apple Development signing. It is not notarized by Apple.",
+        "words": [],
+    },
+    "xingcheng": {
+        "role": "Itineraries and footprints",
+        "tagline": "Organize trips, business travel, and conferences by date.",
+        "lede": "Access timelines, reservations, attachments, and checklists offline. Record places you visit and link them to the corresponding trip.",
+        "features": [
+            ("Itinerary timeline", "View transport, lodging, venues, addresses, reservation references, and local attachments across time zones."),
+            ("Checklists and sharing", "Check off preparations, then preview or save an offline itinerary card."),
+            ("Footprints and history", "View places you visited and their offline distribution, then link historical footprints to a trip."),
+        ],
+        "notes": [],
+        "install": "When the installer is available, open the DMG and drag 搞行程.app into Applications. Reopen the app from the menu bar or Dock after closing its window.",
+        "signing": "Stable macOS releases use Apple Development signing.",
         "words": [],
     },
 }
