@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:28:34Z",
+  "generated_at": "2026-11-28T12:17:51Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -296,7 +296,19 @@
       "repo": "UCASerYff/GaoJiaYao",
       "releases_url": "https://github.com/UCASerYff/GaoJiaYao/releases",
       "macos": {
-        "available": false
+        "available": true,
+        "tag": "v1.03",
+        "release_name": "搞佳肴 V1.03 · macOS",
+        "release_url": "https://github.com/UCASerYff/GaoJiaYao/releases/tag/v1.03",
+        "version": "1.03",
+        "build": "4",
+        "file": "GaoJiaYao-1.03.dmg",
+        "format": "dmg",
+        "url": "https://github.com/UCASerYff/GaoJiaYao/releases/download/v1.03/GaoJiaYao-1.03.dmg",
+        "size": 760827,
+        "sha256": "13591c745c686ae5c1873a45b3d3aa7529ed96136f4ab3b721ee7697fd38557a",
+        "sha256_url": "https://github.com/UCASerYff/GaoJiaYao/releases/download/v1.03/GaoJiaYao-1.03.dmg.sha256",
+        "published_at": "2026-11-28T12:11:55Z"
       },
       "windows": {
         "available": true,
@@ -320,10 +332,34 @@
       "repo": "UCASerYff/GaoXingCheng",
       "releases_url": "https://github.com/UCASerYff/GaoXingCheng/releases",
       "macos": {
-        "available": false
+        "available": true,
+        "tag": "v1.02",
+        "release_name": "搞行程 V1.02 · macOS",
+        "release_url": "https://github.com/UCASerYff/GaoXingCheng/releases/tag/v1.02",
+        "version": "1.02",
+        "build": "3",
+        "file": "GaoXingCheng-1.02.dmg",
+        "format": "dmg",
+        "url": "https://github.com/UCASerYff/GaoXingCheng/releases/download/v1.02/GaoXingCheng-1.02.dmg",
+        "size": 1662801,
+        "sha256": "5e7a5835764e37dd94b60ed27c164573a668ade0172a092db090d32135f0a756",
+        "sha256_url": "https://github.com/UCASerYff/GaoXingCheng/releases/download/v1.02/GaoXingCheng-1.02.dmg.sha256",
+        "published_at": "2026-11-28T12:11:52Z"
       },
       "windows": {
-        "available": false
+        "available": true,
+        "tag": "windows-v1.02-build.3",
+        "release_name": "搞行程 V1.02 · Windows",
+        "release_url": "https://github.com/UCASerYff/GaoXingCheng/releases/tag/windows-v1.02-build.3",
+        "version": "1.02",
+        "build": "3",
+        "file": "GaoXingCheng-Windows-1.02-build3-x64.msi",
+        "format": "msi",
+        "url": "https://github.com/UCASerYff/GaoXingCheng/releases/download/windows-v1.02-build.3/GaoXingCheng-Windows-1.02-build3-x64.msi",
+        "size": 16642048,
+        "sha256": "bb458fca2bc34a833e33d5f4a0fa05740d9eb90ff9803b4e24b887fb68f61860",
+        "sha256_url": "https://github.com/UCASerYff/GaoXingCheng/releases/download/windows-v1.02-build.3/GaoXingCheng-Windows-1.02-build3-x64.msi.sha256",
+        "published_at": "2026-11-28T12:11:50Z"
       }
     }
   ]
