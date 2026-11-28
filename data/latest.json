@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T07:18:24Z",
+  "generated_at": "2026-11-28T08:46:13Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -168,18 +168,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.16-build.6",
-        "release_name": "GaoJiLing Windows 1.16 (build 6)",
-        "release_url": "https://github.com/UCASerYff/GaoJiLing/releases/tag/windows-v1.16-build.6",
+        "tag": "windows-v1.16-build.7",
+        "release_name": "GaoJiLing Windows 1.16 (build 7)",
+        "release_url": "https://github.com/UCASerYff/GaoJiLing/releases/tag/windows-v1.16-build.7",
         "version": "1.16",
-        "build": "6",
-        "file": "GaoJiLing-1.16+6-Windows-x64.msi",
+        "build": "7",
+        "file": "GaoJiLing-1.16+7-Windows-x64.msi",
         "format": "msi",
-        "url": "https://github.com/UCASerYff/GaoJiLing/releases/download/windows-v1.16-build.6/GaoJiLing-1.16%2B6-Windows-x64.msi",
-        "size": 32415744,
-        "sha256": "9ef2c0f7f59a6d278f282fa79c0744f11de9f2ea0863794812d76c990c2a252a",
-        "sha256_url": "https://github.com/UCASerYff/GaoJiLing/releases/download/windows-v1.16-build.6/GaoJiLing-1.16%2B6-Windows-x64.msi.sha256",
-        "published_at": "2026-11-28T06:09:36Z"
+        "url": "https://github.com/UCASerYff/GaoJiLing/releases/download/windows-v1.16-build.7/GaoJiLing-1.16%2B7-Windows-x64.msi",
+        "size": 32518144,
+        "sha256": "3595ddb475ad7c19b4a3bfd3a5bd8022a17b5c28700d20965043ee426133d32b",
+        "sha256_url": "https://github.com/UCASerYff/GaoJiLing/releases/download/windows-v1.16-build.7/GaoJiLing-1.16%2B7-Windows-x64.msi.sha256",
+        "published_at": "2026-11-28T08:36:53Z"
       }
     },
     {
@@ -204,18 +204,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.20-build.8",
-        "release_name": "GaoMenHu Windows 1.20 (build 8)",
-        "release_url": "https://github.com/UCASerYff/GaoMenHu/releases/tag/windows-v1.20-build.8",
+        "tag": "windows-v1.20-build.9",
+        "release_name": "GaoMenHu Windows 1.20 (build 9)",
+        "release_url": "https://github.com/UCASerYff/GaoMenHu/releases/tag/windows-v1.20-build.9",
         "version": "1.20",
-        "build": "8",
-        "file": "GaoMenHu-Windows-1.20-build8-x64-Setup.exe",
+        "build": "9",
+        "file": "GaoMenHu-Windows-1.20-build9-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoMenHu/releases/download/windows-v1.20-build.8/GaoMenHu-Windows-1.20-build8-x64-Setup.exe",
-        "size": 41296550,
-        "sha256": "326211f52bf84af9eb74487f6aeffb42b0e6435b7e98d6ec53b46da6bc4325ca",
-        "sha256_url": "https://github.com/UCASerYff/GaoMenHu/releases/download/windows-v1.20-build.8/GaoMenHu-Windows-1.20-build8-x64-Setup.exe.sha256",
-        "published_at": "2026-11-28T05:55:20Z"
+        "url": "https://github.com/UCASerYff/GaoMenHu/releases/download/windows-v1.20-build.9/GaoMenHu-Windows-1.20-build9-x64-Setup.exe",
+        "size": 40571297,
+        "sha256": "81eb6d6d8a76b3ce786b0f76886a2bacd8efeb6b5d384ff7b5df212c6d96e1ba",
+        "sha256_url": "https://github.com/UCASerYff/GaoMenHu/releases/download/windows-v1.20-build.9/GaoMenHu-Windows-1.20-build9-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T08:43:18Z"
       }
     },
     {
@@ -240,18 +240,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.11-build.6",
-        "release_name": "GaoWenJian Windows 1.11 (build 6)",
-        "release_url": "https://github.com/UCASerYff/GaoWenJian/releases/tag/windows-v1.11-build.6",
+        "tag": "windows-v1.11-build.7",
+        "release_name": "GaoWenJian Windows 1.11 (build 7)",
+        "release_url": "https://github.com/UCASerYff/GaoWenJian/releases/tag/windows-v1.11-build.7",
         "version": "1.11",
-        "build": "6",
-        "file": "GaoWenJian-Windows-1.11-build6-x64-Setup.exe",
+        "build": "7",
+        "file": "GaoWenJian-Windows-1.11-build7-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoWenJian/releases/download/windows-v1.11-build.6/GaoWenJian-Windows-1.11-build6-x64-Setup.exe",
-        "size": 106013789,
-        "sha256": "81bb71e9284b331a2ff58cc1ee0298eb43349ba4818b90fb0c0fa9df30b0ccbc",
-        "sha256_url": "https://github.com/UCASerYff/GaoWenJian/releases/download/windows-v1.11-build.6/GaoWenJian-Windows-1.11-build6-x64-Setup.exe.sha256",
-        "published_at": "2026-11-28T06:25:25Z"
+        "url": "https://github.com/UCASerYff/GaoWenJian/releases/download/windows-v1.11-build.7/GaoWenJian-Windows-1.11-build7-x64-Setup.exe",
+        "size": 106070761,
+        "sha256": "fb8edb457b55da4e457e32f579205f4061edb9b7e37f11a7c03d5bfedebf68ef",
+        "sha256_url": "https://github.com/UCASerYff/GaoWenJian/releases/download/windows-v1.11-build.7/GaoWenJian-Windows-1.11-build7-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T08:44:08Z"
       }
     },
     {
@@ -276,18 +276,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.18-build.3",
-        "release_name": "GaoCaoZuo Windows 1.18 (build 3)",
-        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.18-build.3",
+        "tag": "windows-v1.18-build.4",
+        "release_name": "GaoCaoZuo Windows 1.18 (build 4)",
+        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.18-build.4",
         "version": "1.18",
-        "build": "3",
-        "file": "GaoCaoZuo-Windows-1.18-build3-x64-Setup.exe",
+        "build": "4",
+        "file": "GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.3/GaoCaoZuo-Windows-1.18-build3-x64-Setup.exe",
-        "size": 160403857,
-        "sha256": "af834de4060cca2d0e103f797000c2ad2681f1891e561a50cc75c585a6e9ecc1",
-        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.3/GaoCaoZuo-Windows-1.18-build3-x64-Setup.exe.sha256",
-        "published_at": "2026-11-28T06:02:40Z"
+        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.4/GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe",
+        "size": 160444551,
+        "sha256": "af70d183f9639b68c01ea5e1db8a74bad5d59f83ee7d5d5ea0d06272bdd29c19",
+        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.4/GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T08:44:15Z"
       }
     }
   ]
