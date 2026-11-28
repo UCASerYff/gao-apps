@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T02:13:22Z",
+  "generated_at": "2026-11-28T02:36:21Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -96,18 +96,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v4.06-build.7",
-        "release_name": "GaoJiXu Windows 4.06 (build 7)",
-        "release_url": "https://github.com/UCASerYff/GaoJiXu/releases/tag/windows-v4.06-build.7",
+        "tag": "windows-v4.06-build.8",
+        "release_name": "GaoJiXu Windows 4.06 (build 8)",
+        "release_url": "https://github.com/UCASerYff/GaoJiXu/releases/tag/windows-v4.06-build.8",
         "version": "4.06",
-        "build": "7",
-        "file": "GaoJiXu-Windows-4.06-build7-x64.msi",
+        "build": "8",
+        "file": "GaoJiXu-Windows-4.06-build8-x64.msi",
         "format": "msi",
-        "url": "https://github.com/UCASerYff/GaoJiXu/releases/download/windows-v4.06-build.7/GaoJiXu-Windows-4.06-build7-x64.msi",
+        "url": "https://github.com/UCASerYff/GaoJiXu/releases/download/windows-v4.06-build.8/GaoJiXu-Windows-4.06-build8-x64.msi",
         "size": 57126912,
-        "sha256": "54bb08e78832f0a6bd05ba45e39d4b0eb518e875659d2f7b0cd6163a2861ca39",
-        "sha256_url": "https://github.com/UCASerYff/GaoJiXu/releases/download/windows-v4.06-build.7/GaoJiXu-Windows-4.06-build7-x64.msi.sha256",
-        "published_at": "2026-11-28T02:05:27Z"
+        "sha256": "53d775d6c7816601f0748d0f730ef8af45726dec8bad1d43e4bb136f7a6b0b99",
+        "sha256_url": "https://github.com/UCASerYff/GaoJiXu/releases/download/windows-v4.06-build.8/GaoJiXu-Windows-4.06-build8-x64.msi.sha256",
+        "published_at": "2026-11-28T02:27:12Z"
       }
     },
     {
@@ -276,18 +276,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.16-build.7",
-        "release_name": "Windows 1.16 x64 · Build 7",
-        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.16-build.7",
-        "version": "1.16",
-        "build": "7",
-        "file": "GaoCaoZuo-Windows-1.16-build7-x64-Setup.exe",
+        "tag": "windows-v1.17-build.8",
+        "release_name": "GaoCaoZuo Windows 1.17 (build 8)",
+        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.17-build.8",
+        "version": "1.17",
+        "build": "8",
+        "file": "GaoCaoZuo-Windows-1.17-build8-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.16-build.7/GaoCaoZuo-Windows-1.16-build7-x64-Setup.exe",
-        "size": 128185201,
-        "sha256": "39886bf34cb55e292815fced315895865df6f8a1289d08b90aa86afde2e0266d",
-        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.16-build.7/GaoCaoZuo-Windows-1.16-build7-x64-Setup.exe.sha256",
-        "published_at": "2026-11-27T14:07:01Z"
+        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.17-build.8/GaoCaoZuo-Windows-1.17-build8-x64-Setup.exe",
+        "size": 127626852,
+        "sha256": "4f935754a96fe05ed6f79d36fbf00bd16018b4eec95ee2cc9ef1124010720420",
+        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.17-build.8/GaoCaoZuo-Windows-1.17-build8-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T02:35:58Z"
       }
     }
   ]
