@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T08:46:13Z",
+  "generated_at": "2026-11-28T09:04:42Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -276,18 +276,18 @@
       },
       "windows": {
         "available": true,
-        "tag": "windows-v1.18-build.4",
-        "release_name": "GaoCaoZuo Windows 1.18 (build 4)",
-        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.18-build.4",
+        "tag": "windows-v1.18-build.5",
+        "release_name": "GaoCaoZuo Windows 1.18 (build 5)",
+        "release_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/tag/windows-v1.18-build.5",
         "version": "1.18",
-        "build": "4",
-        "file": "GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe",
+        "build": "5",
+        "file": "GaoCaoZuo-Windows-1.18-build5-x64-Setup.exe",
         "format": "exe",
-        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.4/GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe",
-        "size": 160444551,
-        "sha256": "af70d183f9639b68c01ea5e1db8a74bad5d59f83ee7d5d5ea0d06272bdd29c19",
-        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.4/GaoCaoZuo-Windows-1.18-build4-x64-Setup.exe.sha256",
-        "published_at": "2026-11-28T08:44:15Z"
+        "url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.5/GaoCaoZuo-Windows-1.18-build5-x64-Setup.exe",
+        "size": 160420206,
+        "sha256": "c209595f4587d4f3fc295854d5035b2c4ada2c5e8ddc2e33648c373f8c59cec0",
+        "sha256_url": "https://github.com/UCASerYff/GaoCaoZuo/releases/download/windows-v1.18-build.5/GaoCaoZuo-Windows-1.18-build5-x64-Setup.exe.sha256",
+        "published_at": "2026-11-28T09:03:01Z"
       }
     }
   ]
