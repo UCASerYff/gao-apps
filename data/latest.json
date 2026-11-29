@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:37:31Z",
+  "generated_at": "2026-11-29T19:18:12Z",
   "note": "由 tools/update_latest.py 自动生成；每个应用独立更新 macOS 和 Windows x64 正式安装包。",
   "apps": [
     {
@@ -117,18 +117,18 @@
       "releases_url": "https://github.com/UCASerYff/GaoCiYuan/releases",
       "macos": {
         "available": true,
-        "tag": "v4.16-build.18",
-        "release_name": "搞词元 V4.16 · Mac 构建 18",
-        "release_url": "https://github.com/UCASerYff/GaoCiYuan/releases/tag/v4.16-build.18",
-        "version": "4.16",
-        "build": "18",
-        "file": "GaoCiYuan-4.16.zip",
+        "tag": "v4.18",
+        "release_name": "搞词元 V4.18 (macOS build 20)",
+        "release_url": "https://github.com/UCASerYff/GaoCiYuan/releases/tag/v4.18",
+        "version": "4.18",
+        "build": "20",
+        "file": "GaoCiYuan-4.18.zip",
         "format": "zip",
-        "url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/v4.16-build.18/GaoCiYuan-4.16.zip",
-        "size": 13164773,
-        "sha256": "1395ed705e106662cfcdc1f4c6984560e15f3447c1d70a0f210680dc3a853357",
-        "sha256_url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/v4.16-build.18/GaoCiYuan-4.16.zip.sha256",
-        "published_at": "2026-11-28T17:54:37Z"
+        "url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/v4.18/GaoCiYuan-4.18.zip",
+        "size": 13232000,
+        "sha256": "69fafd53b1eb86684e643a38befa14501b375e010129f140dfe0c066f2fab093",
+        "sha256_url": "https://github.com/UCASerYff/GaoCiYuan/releases/download/v4.18/GaoCiYuan-4.18.zip.sha256",
+        "published_at": "2026-11-29T13:59:37Z"
       },
       "windows": {
         "available": true,
